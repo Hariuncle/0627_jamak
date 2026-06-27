@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.react-doctor-report.json
+
+# Local secrets and deployment state
+.env
+.env.*
+!.env.example
+.vercel/
+.codegraph/
+
+# Local agent/workshop state
+.agents/
+.omo/
+
+# Generated presentation previews; keep the final deck.
+outputs/*
+!outputs/futuresimpactlab-ai-caption-service-2slides-v3.pptx

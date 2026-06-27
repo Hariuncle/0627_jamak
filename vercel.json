@@ -1,0 +1,25 @@
+{
+  "buildCommand": "bun run build",
+  "framework": "vite",
+  "installCommand": "bun install",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/server"
+    },
+    {
+      "source": "/ws",
+      "destination": "/api/server"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/server.ts": {
+      "maxDuration": 60
+    }
+  }
+}

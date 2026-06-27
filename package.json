@@ -1,0 +1,51 @@
+{
+  "name": "realtime-caption-room",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,green \"bun run dev:server\" \"bun run dev:client\"",
+    "dev:test": "cross-env STT_MODE=mock VITE_DISABLE_REACT_DEVTOOLS=1 concurrently -k -n server,client -c blue,green \"bun run dev:server\" \"bun run dev:client\"",
+    "dev:server": "bun --watch src/server/index.ts",
+    "dev:client": "vite --host 0.0.0.0",
+    "start": "bun src/server/index.ts",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "openai:smoke": "bun run scripts/openai-smoke.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.6",
+    "@phosphor-icons/react": "^2.1.10",
+    "dotenv": "^17.2.3",
+    "hono": "^4.12.5",
+    "ky": "^2.0.2",
+    "nanoid": "^5.1.6",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "ws": "^8.18.3",
+    "zod": "^4.4.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.8",
+    "@playwright/test": "^1.59.2",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^5.1.2",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "jsdom": "^27.3.0",
+    "react-grab": "^0.1.4",
+    "react-scan": "^0.4.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vite-plugin-react-scan": "^1.0.1",
+    "vitest": "^4.0.15"
+  }
+}

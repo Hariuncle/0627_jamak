@@ -1,0 +1,186 @@
+{
+  "team": {
+    "name": "FuturesImpactLAB",
+    "social_innovator": "정효정",
+    "developer": "이정우"
+  },
+  "project": {
+    "name": "FuturesImpactLAB",
+    "slug": "futures-impact-lab-realtime-caption",
+    "created_date": "2026-06-27",
+    "event": "Codex Impact Workshop"
+  },
+  "problem": {
+    "actual_work_problem": "농난청 청중이 발표 현장에서 음성 정보에 즉시 접근하기 어렵고, 별도 속기나 장비가 없으면 발표 내용을 놓치기 쉽다.",
+    "people_affected": "발표 내용을 실시간으로 따라가야 하는 농난청 청중",
+    "blocked_moment": "발표가 시작되어 음성이 공간에만 전달되고, 청중이 같은 순간에 내용을 읽을 수 없는 때"
+  },
+  "materials": {
+    "source_status": "자료 없음",
+    "sample_input": "발표자의 실시간 한국어 음성 또는 데모용 테스트 발화",
+    "privacy_action": "화면 시연. 원본 문서 자료는 없으며, 데모 발화에는 개인정보와 민감정보를 넣지 않는다. API key와 계정 정보는 산출물에 기록하지 않는다.",
+    "validity_check": "별도 원본 자료 없이 실시간 발화 자체를 입력으로 사용한다. 발표장에서 공개 가능한 테스트 발화와 배포 URL 화면으로 시연한다."
+  },
+  "output_choice": {
+    "problem_archetype": "웹앱/시스템 구축 욕구",
+    "output_type": "웹앱",
+    "selection_reason": "발표자와 청중이 각자 휴대폰 브라우저에서 바로 들어가야 하므로, QR 기반 모바일 웹앱이 3시간 데모와 현장 사용성에 가장 맞다."
+  },
+  "current_workflow": {
+    "inputs": "발표자의 실시간 음성",
+    "steps": "발표자가 발표를 시작한다 -> 청중은 음성을 듣거나 주변 도움에 의존한다 -> 내용을 놓치면 뒤늦게 확인한다",
+    "judgment": "청중이 발표 내용을 이해했는지 현장에서 즉시 확인하기 어렵다.",
+    "outputs": "별도 자막이 없으면 청중에게 즉시 남는 산출물이 없다.",
+    "tools": "발표자 휴대폰, 청중 휴대폰, 브라우저, 마이크, OpenAI Realtime API, Vercel, WebSocket"
+  },
+  "expected_change": {
+    "summary": "농난청 청중이 발표 음성을 몇 초 안에 큰 글씨 자막으로 받아 발표 내용을 더 즉시 따라갈 수 있다.",
+    "observable_improvement": "청중이 QR로 방에 들어온 뒤, 발표자의 실시간 발화가 청중 화면에 자막으로 표시된다."
+  },
+  "mvp": {
+    "problem_slice": "발표자 1명이 휴대폰으로 방을 만들고, 청중 여러 명이 QR로 같은 방에 들어와 실시간 자막을 보는 흐름까지 끝낸다.",
+    "single_feature": "발표자 휴대폰 음성을 서버에서 실시간 전사하고 같은 방의 청중 화면에 큰 글씨 자막으로 배포한다.",
+    "included_workflow_steps": [
+      "발표자가 자막 방을 만든다",
+      "청중이 QR 링크로 같은 방에 들어가 역할을 선택한다",
+      "발표자가 마이크 권한을 허용하고 음성을 송출한다",
+      "청중 화면에 실시간 자막과 완료된 자막 기록이 표시된다"
+    ],
+    "demo_input": "발표자의 실시간 한국어 음성 또는 데모용 테스트 발화",
+    "demo_output": "청중 모바일 화면에 표시되는 실시간 큰 글씨 자막",
+    "ai_role": "음성 전사와 실시간 자막 생성",
+    "human_review_point": "발표자와 운영자가 발표 시작 전에 마이크 권한, 방 연결, 청중 자막 표시 여부를 확인한다.",
+    "success_criterion": "발표자가 휴대폰에서 방을 만들고, 청중이 QR로 들어와, 발표 음성이 몇 초 안에 큰 글씨 자막으로 표시된다.",
+    "failure_signal": "청중이 방에 들어가지 못하거나, 마이크 권한/음성 송출이 안 되거나, 자막이 너무 늦거나 비어 있으면 실패로 본다.",
+    "three_hour_decision": "안 - 입력은 실시간 음성 하나이고, 핵심 흐름은 QR 입장, 발표자 송출, 청중 자막 표시로 좁혀져 있다."
+  },
+  "scope": {
+    "not_today": [
+      "로그인과 권한 관리",
+      "장기 방 유지용 Redis나 운영 DB 저장",
+      "여러 발표자 동시 송출",
+      "자막 편집과 공식 회의록 생성",
+      "문자/메일/외부 서비스 자동 발송"
+    ],
+    "next_ideas": [
+      "5시간 데모 안정화를 위한 발표자 사전 점검 화면",
+      "청중용 자막 사용성 보강과 현장 안내 문구",
+      "장기 운영 시 Redis/Upstash 기반 방 상태 공유"
+    ]
+  },
+  "build_plan": {
+    "0_30": "QR 입장, 발표자/청중 역할, WebSocket 메시지, OpenAI 전사 범위를 확정하고 환경변수를 분리한다.",
+    "30_90": "방 생성 API, WebSocket room registry, 발표자 음성 송출, 청중 자막 수신 프로토콜을 구현한다.",
+    "90_150": "모바일 중심 React UI, QR 화면, 발표자 송출 화면, 청중 자막 화면을 구현하고 mock STT로 e2e를 통과시킨다.",
+    "150_180": "OpenAI Realtime 연결, Vercel 배포, production API/WebSocket 검증, 현장 데모 URL 확인을 완료한다."
+  },
+  "follow_up_candidates": {
+    "candidate_1": {
+      "task": "발표자 사전 점검 화면 추가",
+      "start_condition": "실시간 자막 흐름이 production에서 통과하고 30분 이상 남았을 때",
+      "implementation": "발표자 화면에 마이크 권한, 서버 연결, 청중 수, OpenAI 세션 준비 상태를 한눈에 보여준다.",
+      "demo_output": "발표자가 발표 전 연결 상태를 확인하는 체크 화면",
+      "timebox": "30분",
+      "success_check": "발표자가 송출 시작 전 마이크와 방 연결 상태를 보고 문제를 바로 알 수 있다."
+    },
+    "candidate_2": {
+      "task": "청중 자막 접근성 보강",
+      "start_condition": "핵심 자막 수신이 안정적이고 40분 이상 남았을 때",
+      "implementation": "글자 크기, 고대비, 완료된 자막 기록, 대기/오류 안내 문구를 청중 화면에서 더 명확하게 다듬는다.",
+      "demo_output": "큰 글씨와 고대비 설정이 적용된 청중 자막 화면",
+      "timebox": "40분",
+      "success_check": "모바일 화면에서 자막과 상태 문구가 겹치지 않고 멀리서도 읽을 수 있다."
+    }
+  },
+  "submission": {
+    "problem_definition_outputs": "PLAN.md, workshop.json 초안",
+    "implementation_handoff": "PLAN.md 작성 후 사용자가 3시간 구현 계획을 기준으로 구현한다.",
+    "build_records": "새 세션 구현 중에도 MEMORY.md append-only 갱신",
+    "final_outputs": "WORKFLOW_ANALYSIS.md, CASE_STUDY.md, 최종 workshop.json, 5장 Google Slides 발표자료",
+    "archive_criteria": "자료 없음/실시간 음성 입력, 웹앱 결과물, 사람 검토 지점, 공개 가능한 데모 범위가 모든 산출물에서 일치해야 한다."
+  },
+  "library_metadata": {
+    "sector": "접근성, 교육, 행사",
+    "workflow_type": "실시간 발표 접근성 지원",
+    "agent_role": "음성 전사와 정보 접근 보조",
+    "data_characteristics": "실시간 한국어 음성 스트림과 자막 텍스트",
+    "data_type": "비정형 실시간 음성",
+    "privacy_included": "발표 음성에 개인정보가 포함될 수 있으므로 데모 발화에는 민감정보를 넣지 않는다.",
+    "privacy_level": "데모 발화 기준 공개 가능, 실제 운영 시 주의 필요",
+    "integration_level": "Vercel 배포, WebSocket, OpenAI Realtime API",
+    "mcp_cli_connection": "Vercel CLI로 배포, OpenAI API로 실시간 전사",
+    "human_review": "현장 운영자와 발표자의 사전 점검",
+    "reuse_level": "다른 발표, 강의, 워크숍 현장에 템플릿 재사용 가능",
+    "output_format": "모바일 웹앱 URL과 실시간 자막 화면"
+  },
+  "existing_workflow": {
+    "workflow_trigger": "발표 또는 강의 시작",
+    "baseline_volume": "발표 1회 단위",
+    "data_count": "실시간 발화 스트림",
+    "repeat_frequency": "발표나 워크숍이 열릴 때마다 반복",
+    "baseline_time": "발표 시간 전체 동안 즉시 접근 어려움",
+    "input_sources": "발표자의 현장 음성",
+    "current_steps": "발표자가 말한다 -> 청중이 듣거나 주변 도움에 의존한다 -> 놓친 내용은 뒤늦게 확인한다",
+    "current_outputs": "자막이 없으면 즉시 확인 가능한 텍스트 산출물이 없다.",
+    "current_pain_points": "농난청 청중이 발표 내용을 같은 시간대에 따라가기 어렵다."
+  },
+  "automation_target": {
+    "selected_task": "발표 음성을 실시간 자막으로 변환해 청중에게 배포",
+    "reason_for_selection": "입력과 출력이 명확하고, 발표장 효용이 즉시 보이며, QR 기반 웹앱으로 3시간 안에 시연할 수 있다.",
+    "excluded_tasks": "장기 저장, 회의록 생성, 권한 관리, 여러 발표자 동시 운영"
+  },
+  "ai_agent_design": {
+    "agent_input_contract": "발표자 브라우저가 송출하는 24kHz mono PCM 음성 청크",
+    "agent_output_contract": "청중 브라우저가 받을 partial/final 자막 메시지",
+    "decision_boundary": "AI는 음성을 자막으로 전사하고, 발표자와 운영자는 실제 현장에서 연결 상태와 자막 표시 여부를 확인한다.",
+    "tools_used": "Codex, Bun, Vite, React, Hono, WebSocket, OpenAI Realtime API, Vercel",
+    "changed_workflow": "방 생성 -> QR 입장 -> 발표자 음성 송출 -> OpenAI 실시간 전사 -> 청중 자막 표시"
+  },
+  "human_in_the_loop": {
+    "review_points": "발표 시작 전 운영자가 방 생성, 마이크 권한, 청중 연결, 자막 표시 여부를 확인한다.",
+    "key_review_points": "자막이 비어 있지 않은지, 너무 늦지 않은지, 청중 화면에서 충분히 읽히는지 확인한다.",
+    "handoff_protocol": "자막이 끊기면 발표자는 송출을 중지했다가 다시 시작하거나 새 방을 만들어 QR을 다시 공유한다.",
+    "error_types": "마이크 권한 거부, WebSocket 연결 실패, OpenAI 전사 지연, 자막 공백",
+    "evaluation_samples": "공개 가능한 한국어 테스트 발화 1-2문장과 청중 화면 자막 표시"
+  },
+  "data_and_access": {
+    "privacy_action": "데모 발화에는 개인정보와 민감정보를 넣지 않고, API key와 계정 정보는 산출물에 기록하지 않는다.",
+    "permission_issues": "휴대폰 마이크 권한과 HTTPS 접속이 필요하다.",
+    "shareability": "배포 URL과 더미 데모 화면은 공개 가능. 실제 발표 음성 내용은 현장 동의 범위에 따른다."
+  },
+  "impact_and_reuse": {
+    "expected_time_change": "발표 내용을 뒤늦게 별도 확인하는 부담을 줄이고, 발표 중 바로 읽을 수 있게 한다.",
+    "quality_change": "청중에게 동일한 자막 화면을 제공해 정보 접근의 일관성을 높인다.",
+    "case_reuse_recipe": "프로젝트명과 안내 문구를 바꾸고, 발표자/청중 역할과 STT 설정을 그대로 재사용한다.",
+    "maintenance_owner": "프로젝트 개발자와 현장 운영자",
+    "next_iteration": "5시간 데모 이후 장기 운영이 필요하면 Redis/Upstash로 방 상태를 공유하고 자막 기록 정책을 정한다."
+  },
+  "case_study": {
+    "title": "실시간 발표 자막 접근성 MVP",
+    "problem_summary": "농난청 청중은 발표 현장에서 음성 정보에 즉시 접근하기 어렵고, 별도 속기나 장비가 없으면 내용을 놓치기 쉽다.",
+    "before": "발표 음성은 현장에만 전달되고, 청중은 내용을 듣거나 뒤늦게 확인해야 했다.",
+    "ai_agent_workflow": "발표자의 휴대폰 음성을 서버로 보내 OpenAI Realtime으로 전사하고, 같은 방의 청중에게 WebSocket으로 자막을 배포한다.",
+    "human_review": "운영자는 발표 전 마이크 권한, 방 연결, 청중 화면 자막 표시 여부를 확인한다.",
+    "tools": "Bun, Vite, React, Hono, WebSocket, OpenAI Realtime API, Vercel",
+    "mvp_result": "https://realtime-caption-room.vercel.app 에 배포된 QR 기반 실시간 자막 웹앱",
+    "success_criterion": "발표자가 방을 만들고 청중이 QR로 들어와 발표 음성이 몇 초 안에 큰 글씨 자막으로 표시된다.",
+    "lessons": "3시간 MVP에서는 장기 저장보다 QR 입장, 마이크 송출, 청중 자막 표시라는 세로 흐름을 끝까지 연결하는 것이 가장 중요했다.",
+    "reuse_guide": "발표, 교육, 워크숍 현장에서 같은 방 생성/QR 입장/실시간 자막 구조를 재사용할 수 있다.",
+    "redaction_notes": "API key, 계정 정보, 실제 민감 발화 내용은 공개 산출물에 넣지 않는다."
+  },
+  "memory_entry": {
+    "did": "FuturesImpactLAB의 실시간 발표 자막 MVP 문제정의와 3시간 실행 계획을 표준 산출물로 정리했다.",
+    "why": "농난청 청중이 발표 내용을 같은 순간에 읽을 수 있도록, QR 입장부터 청중 자막 표시까지 하나의 완결형 데모로 좁히기 위해서다.",
+    "how": "사용자가 확인한 팀 정보, 자료 없음, 성공/실패 기준, 이미 구현된 배포 흐름을 workshop.json 필드에 정규화했다.",
+    "blocked": "실제 문서 자료는 없지만, 이 프로젝트는 실시간 음성 자체가 입력이므로 데모용 발화로 대체한다.",
+    "next": "필요하면 구현 완료 기준으로 WORKFLOW_ANALYSIS.md, CASE_STUDY.md, 발표자료 제작 단계로 이어간다."
+  },
+  "generated_metadata": {
+    "team_name": "FuturesImpactLAB",
+    "project_name": "FuturesImpactLAB",
+    "created_date": "2026-06-27",
+    "event": "Codex Impact Workshop",
+    "version": "1",
+    "case_id": "impact-agent-20260627-futures-impact-lab-realtime-caption"
+  }
+}
